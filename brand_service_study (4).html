@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Brand Study — Category-of-One Models</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0e0e0e;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: #2a2a2a;
+    --text: #e8e8e8;
+    --muted: #888;
+    --accent1: #c8a96e;
+    --accent2: #e07070;
+    --accent3: #6eb5c8;
+    --accent4: #8ec86e;
+    --accent5: #b06ec8;
+    --accent6: #c8906e;
+    --accent7: #6ec898;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 56px 48px 32px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    max-width: 700px;
+    margin-bottom: 12px;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--accent1);
+  }
+
+  .header-meta {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .objective-bar {
+    background: var(--surface);
+    border-left: 3px solid var(--accent1);
+    padding: 20px 48px;
+    font-size: 13.5px;
+    color: #bbb;
+    line-height: 1.7;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .objective-bar strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Brand Nav */
+  .brand-nav {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0 48px;
+    scrollbar-width: none;
+  }
+  .brand-nav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 16px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active {
+    color: var(--text);
+    border-bottom-color: var(--current-accent, var(--accent1));
+  }
+
+  /* Brand Panels */
+  .brand-panel {
+    display: none;
+    padding: 48px;
+    max-width: 1200px;
+  }
+  .brand-panel.active { display: block; }
+
+  .panel-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 24px;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .brand-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .brand-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 8px 16px;
+    border: 1px solid;
+    border-radius: 2px;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+
+  .core-thesis {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    border-radius: 2px;
+  }
+
+  .core-thesis-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .core-thesis p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 2vw, 20px);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  /* Grid */
+  .grid-6 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .cell {
+    background: var(--surface);
+    padding: 24px 28px;
+  }
+
+  .cell-q {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cell-q::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 2px;
+    background: var(--current-accent);
+    flex-shrink: 0;
+  }
+
+  .cell p, .cell ul {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #ccc;
+  }
+
+  .cell ul { list-style: none; padding: 0; }
+  .cell li { padding: 3px 0; }
+  .cell li::before {
+    content: '→ ';
+    color: var(--current-accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+  }
+
+  .cell strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Sources section */
+  .sources-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px 28px;
+    margin-top: 24px;
+    border-radius: 2px;
+  }
+
+  .sources-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .sources-list {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .source-tag {
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 11px;
+  }
+
+  /* Strengths/Weaknesses */
+  .sw-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .s-block, .w-block {
+    padding: 20px 24px;
+    background: var(--surface);
+  }
+
+  .s-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--accent4);
+  }
+
+  .w-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--accent2);
+  }
+
+  .s-block ul, .w-block ul {
+    list-style: none;
+    padding: 0;
+    font-size: 13.5px;
+    color: #bbb;
+    line-height: 1.6;
+  }
+
+  .s-block li::before { content: '+ '; color: var(--accent4); font-family: 'IBM Plex Mono', monospace; }
+  .w-block li::before { content: '− '; color: var(--accent2); font-family: 'IBM Plex Mono', monospace; }
+
+  /* Divider */
+  .section-divider {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 32px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header, .brand-nav, .brand-panel { padding-left: 20px; padding-right: 20px; }
+    .objective-bar { padding-left: 20px; padding-right: 20px; }
+    .grid-6 { grid-template-columns: 1fr; }
+    .sw-wrap { grid-template-columns: 1fr; }
+    .panel-header { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">Competitive Brand Intelligence</div>
+  <h1>Service as a <em>Category-of-One</em><br>Brand Study</h1>
+  <div class="header-meta">7 Brands · India &amp; Global · Service Sector · 2026</div>
+</header>
+
+<div class="objective-bar">
+  <strong>Objective:</strong> To calibrate ambition based on what brands have achieved in the service sector — in India &amp; globally — with consumers. Deep-diving into innovative 'category-of-one' service models across: what they say, why they exist, their strengths &amp; weaknesses, who they speak to, when consumers buy, and what aspiration they solve.
+  <br><span style="color:#666; font-size:12px; margin-top:6px; display:block;">Sources: Founder speeches, interviews, news pieces, websites, product pages, YT/Instagram comment sections, keyword analysis across touchpoints.</span>
+</div>
+
+<nav class="brand-nav">
+  <button class="nav-btn active" data-brand="snabbit" style="--current-accent:#c8a96e">Snabbit</button>
+  <button class="nav-btn" data-brand="apple" style="--current-accent:#e8e8e8">Apple Genius Bar</button>
+  <button class="nav-btn" data-brand="dell" style="--current-accent:#6eb5c8">Dell</button>
+  <button class="nav-btn" data-brand="zappos" style="--current-accent:#e07070">Zappos</button>
+  <button class="nav-btn" data-brand="onsitego" style="--current-accent:#8ec86e">Onsitego</button>
+  <button class="nav-btn" data-brand="airbnb" style="--current-accent:#c8906e">Airbnb</button>
+  <button class="nav-btn" data-brand="geeksquad" style="--current-accent:#b06ec8">Geek Squad</button>
+  <button class="nav-btn" data-brand="sources" style="--current-accent:#888;margin-left:auto">↗ Sources</button>
+</nav>
+
+<!-- SNABBIT -->
+<div class="brand-panel active" id="snabbit" style="--current-accent:#c8a96e">
+  <div class="panel-header">
+    <div>
+      <div class="brand-name">Snabbit</div>
+      <div class="brand-sub">India · On-Demand Home Services · Founded 2024</div>
+    </div>
+    <div class="brand-tag" style="color:#c8a96e; border-color:#c8a96e">Quick-Commerce Meets Home Help</div>
+  </div>
+
+  <div class="core-thesis" style="border-left-color:#c8a96e">
+    <div class="core-thesis-label">Core Thesis / Brand Idea</div>
+    <p>"In a world where everything is a button-click away, finding someone for a simple service at home was irrational. Speed shouldn't mean careless — it means you build habits through trust."</p>
+  </div>
+
+  <div class="grid-6">
+    <div class="cell">
+      <div class="cell-q">What do they say & how?</div>
+      <p>Hyper-rational, urgency-first language. <strong>"10-minute arrival"</strong> is the core claim — measurable, proveable, memorable. Messaging is functional-first: trained, verified, insured experts. Pink branding signals safety and female empowerment simultaneously. The name itself ("Snabbit" from Swedish for "quick") is the brand promise baked into a word. Communication is direct, app-first, and metric-heavy (4.8 stars, 10,000 daily bookings).</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Why do they exist? Driving philosophy?</div>
+      <p>Born from founder Aayush Agarwal's personal frustration — Mumbai's gated communities had abundant domestic workers and abundant households, but zero infrastructure connecting them. Philosophy: <strong>"We don't burn money to buy habits. We build habits through trust."</strong> Scale only after stability. Full-stack control (not aggregator) ensures quality. The problem was access, not supply.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Who do they speak to? Why?</div>
+      <p>Urban working professionals, ages 30–40. Dual-income households. Bachelors living alone in metros. People who already use Zomato, Zepto, Swiggy — the "convenience native" cohort. Why? Because they've already accepted convenience as a category; the barrier is only trust in home access. <strong>CAC is well below ₹500</strong> — organic growth via word-of-mouth validates the target.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">When does a consumer buy?</div>
+      <p>At the moment of acute inconvenience — bai didn't show up, guests arriving in 2 hours, post-party cleanup needed now. Also for routine high-frequency needs (daily cleaning, dishwashing). <strong>Subscription reluctance was validated early</strong> — consumers want on-demand flexibility over committed subscriptions. The trigger is situational urgency, not planned purchase.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">What aspiration do they solve?</div>
+      <p>The aspiration of <strong>living a fully-assisted urban life without dependency anxiety.</strong> Not just clean homes — freedom from the cognitive load of managing, finding, trusting domestic help. The deeper aspiration: to feel as modern and convenient in your home life as you do in your work life. Snabbit sells peace-of-mind disguised as a cleaning service.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Category-of-One Insight</div>
+      <p>First mover to apply the Zepto/Blinkit playbook (hyperlocal geo-fencing, demand prediction, sub-10-minute SLA) to domestic services. <strong>"India's first rapid home services operating system"</strong> — not a marketplace, not a gig platform, but a full-stack employer model. The Kavach safety system and worker insurance are both the product and the PR.</p>
+    </div>
+  </div>
+
+  <div class="section-divider">Strengths &amp; Weaknesses</div>
+  <div class="sw-wrap">
+    <div class="s-block">
+      <div class="s-label">Strengths</div>
+      <ul>
+        <li>10-min SLA is defensible moat if density scales</li>
+        <li>Full-stack model means quality control</li>
+        <li>Worker welfare narrative = positive PR + supply retention</li>
+        <li>Pink branding creates strong safety signal for female workers & users</li>
+        <li>5× growth in 4 months; 36% retention rate</li>
+        <li>Founder credibility (Zepto pedigree) attracts capital</li>
+      </ul>
+    </div>
+    <div class="w-block">
+      <div class="w-label">Weaknesses</div>
+      <ul>
+        <li>Negative unit economics; dependent on density to be profitable</li>
+        <li>Quality inconsistency at scale (negative reviews on app stores)</li>
+        <li>Workforce availability gaps (late/no-show complaints)</li>
+        <li>Category still needs consumer education outside Mumbai/Bengaluru</li>
+        <li>No defensible tech moat — model is replicable</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sources-section">
+    <div class="sources-label">Sources Referenced</div>
+    <div class="sources-list">
+      <span class="source-tag">TechCrunch</span>
+      <span class="source-tag">Business Standard</span>
+      <span class="source-tag">Inc42</span>
+      <span class="source-tag">YourStory</span>
+      <span class="source-tag">Founder interview — WealthSpark</span>
+      <span class="source-tag">StartupVoice</span>
+    </div>
+  </div>
+</div>
+
+<!-- APPLE GENIUS BAR -->
+<div class="brand-panel" id="apple" style="--current-accent:#d8d8d8">
+  <div class="panel-header">
+    <div>
+      <div class="brand-name">Apple<br>Genius Bar</div>
+      <div class="brand-sub">Global · In-Store Tech Support · Est. 2001</div>
+    </div>
+    <div class="brand-tag" style="color:#d8d8d8; border-color:#d8d8d8">Humanising the Expert</div>
+  </div>
+
+  <div class="core-thesis" style="border-left-color:#d8d8d8">
+    <div class="core-thesis-label">Core Thesis / Brand Idea</div>
+    <p>"Wouldn't it be great if, when you had questions about your computer, you could ask a genius? Technology is difficult — customers shouldn't feel embarrassed or anxious about needing help."</p>
+  </div>
+
+  <div class="grid-6">
+    <div class="cell">
+      <div class="cell-q">What do they say & how?</div>
+      <p>Almost nothing — and that's the genius. The Genius Bar communicates entirely through <strong>environment and employee behaviour,</strong> not advertising copy. The name does all the work: "Genius" implies mastery, "Bar" signals casual accessibility. Apple stores are designed as theaters — every detail scripted. The APPLE framework (Approach, Probe, Present, Listen, End with invitation) is drilled into staff. No commissions, no sales pressure.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Why do they exist? Driving philosophy?</div>
+      <p>Steve Jobs' original insight: retail was the only way to control the full Apple experience. The Genius Bar was designed as the <strong>"heart and soul"</strong> of the store (Ron Johnson). Philosophy: technical skills can be taught; emotional intelligence is the real differentiator. The "genius" isn't defined by certification — it's defined by empathy. Training manuals focus more on consoling customers than repairing devices.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Who do they speak to? Why?</div>
+      <p>Every Apple product owner — deliberately age and demographic agnostic. The Genius Bar was specifically designed to make technology <strong>accessible across generations.</strong> An elderly person confused by their iPad and a developer debugging Xcode are served at the same bar. The psychological reassurance of the name works hardest for non-technical, anxious, or older users.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">When does a consumer buy?</div>
+      <p>Consumer engagement at the Genius Bar occurs at a moment of distress (device broken, data at risk) or learning (new product, new feature). Apple has designed the <strong>post-purchase moment as a brand-building opportunity.</strong> The service experience is so strong that it drives repurchase — 1 in 4 customers who enter an Apple Store visits the Genius Bar.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">What aspiration do they solve?</div>
+      <p>The aspiration of <strong>not feeling stupid about technology.</strong> Apple sells premium products that imply sophistication; the Genius Bar gives customers permission to be confused while preserving their dignity. The deeper aspiration: to feel capable, not dependent. "A genius grants your wish" — the interaction is designed to feel magical, not mechanical.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Category-of-One Insight</div>
+      <p>The Genius Bar fundamentally repositioned after-sales service from a <strong>cost centre to a brand asset.</strong> By naming it "Genius Bar" instead of "Service Desk," Apple changed the psychological contract: you're consulting an expert, not filing a complaint. This naming strategy has been referenced as transformational for retail CX globally. Highest sales per square foot of any retailer.</p>
+    </div>
+  </div>
+
+  <div class="section-divider">Strengths &amp; Weaknesses</div>
+  <div class="sw-wrap">
+    <div class="s-block">
+      <div class="s-label">Strengths</div>
+      <ul>
+        <li>Service is baked into the product ecosystem — creates lock-in</li>
+        <li>Emotionally intelligent hiring creates memorable interactions</li>
+        <li>Service as brand theater — no equivalent in consumer tech</li>
+        <li>No commissions = trust; no hard sell atmosphere</li>
+        <li>Part of an integrated ecosystem (AppleCare, Apple One)</li>
+      </ul>
+    </div>
+    <div class="w-block">
+      <div class="w-label">Weaknesses</div>
+      <ul>
+        <li>Service quality inconsistency as retail network expanded</li>
+        <li>Appointment system creates friction under high demand</li>
+        <li>Genius "genius" credibility has diluted — not all geniuses are equal</li>
+        <li>Works only for Apple ecosystem — no cross-brand value</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sources-section">
+    <div class="sources-label">Sources Referenced</div>
+    <div class="sources-list">
+      <span class="source-tag">Apple Genius Training Workbook (leaked)</span>
+      <span class="source-tag">Zendesk Blog</span>
+      <span class="source-tag">Shopify Retail Guide</span>
+      <span class="source-tag">Skeuomorphic.design — EI Hiring piece</span>
+      <span class="source-tag">Steve Jobs keynote 2001</span>
+    </div>
+  </div>
+</div>
+
+<!-- DELL -->
+<div class="brand-panel" id="dell" style="--current-accent:#6eb5c8">
+  <div class="panel-header">
+    <div>
+      <div class="brand-name">Dell</div>
+      <div class="brand-sub">Global · Direct PC Sales & B2B IT · Founded 1984</div>
+    </div>
+    <div class="brand-tag" style="color:#6eb5c8; border-color:#6eb5c8">The Direct Model</div>
+  </div>
+
+  <div class="core-thesis" style="border-left-color:#6eb5c8">
+    <div class="core-thesis-label">Core Thesis / Brand Idea</div>
+    <p>"Most companies don't know who their customers are. We do — because they are the people who use the product. The Direct Model isn't a sales strategy. It's a relationship strategy."</p>
+  </div>
+
+  <div class="grid-6">
+    <div class="cell">
+      <div class="cell-q">What do they say & how?</div>
+      <p>Campaign evolution tells the brand story: <strong>"Be Direct" (1998)</strong> → rational benefits of the direct model. <strong>"Dell4me / Your thoughts exactly"</strong> → shift to personalisation and self-expression. The famous "Dude, you're getting a Dell" (2000-2002) made the brand approachable and youth-facing. Communication is functional, relational, and feature-forward — not aspirational or emotional in the Apple sense.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Why do they exist? Driving philosophy?</div>
+      <p>Michael Dell's core insight at 19: PC manufacturers were bloated with middlemen, inventory and markups. <strong>"Studying your customers — not your competition — gives you the greatest edge."</strong> Philosophy: eliminate the intermediary to get closer to the customer, reduce cost, and enable customisation. The direct model is both the business model and the brand philosophy — they're identical.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Who do they speak to? Why?</div>
+      <p>Two distinct segments: <strong>transactional</strong> (individuals, SMBs buying on price/spec) and <strong>relational</strong> (enterprise accounts managed through dedicated reps, Platinum Councils). Dell was remarkably prescient in customer segmentation — 25% of Fortune 500 companies became exclusive Dell accounts. The B2B relationship model has become the primary growth engine.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">When does a consumer buy?</div>
+      <p>Planned, considered purchase. The build-to-order model means there is <strong>no impulse buying</strong> — the consumer engages through configuration. Every interaction (phone, web, email) is a dialogue, not a transaction. Consumers buy when they want control over their hardware decisions — Dell invented the idea of the customer as co-designer of their own product.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">What aspiration do they solve?</div>
+      <p>The aspiration of <strong>getting exactly what you need, not what a retailer wants to sell you.</strong> Dell democratised custom hardware for individuals and gave enterprises a sense of true partnership. Deeper aspiration: feeling smart and in control of your technology investment. In B2B: feeling like your vendor actually understands your infrastructure.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Category-of-One Insight</div>
+      <p>Dell pioneered the idea that <strong>the supply chain itself could be a brand promise.</strong> Build-to-order, JIT manufacturing, zero intermediary — these operational realities became marketing claims. The customer advocacy meeting every Friday, where feedback directly shaped product decisions, is a category-of-one innovation: a billion-dollar company running like a startup. Shortcomings: service quality issues in the mid-2000s showed the model's vulnerability when direct relationships weren't supported by good after-sales.</p>
+    </div>
+  </div>
+
+  <div class="section-divider">Strengths &amp; Weaknesses</div>
+  <div class="sw-wrap">
+    <div class="s-block">
+      <div class="s-label">Strengths</div>
+      <ul>
+        <li>Direct model = real-time customer feedback loop</li>
+        <li>Customisation at scale is still a competitive moat</li>
+        <li>B2B relationships drive predictable, high-value revenue</li>
+        <li>Operational model and brand identity are inseparable</li>
+        <li>Platinum Councils created genuine co-creation with enterprise buyers</li>
+      </ul>
+    </div>
+    <div class="w-block">
+      <div class="w-label">Weaknesses</div>
+      <ul>
+        <li>Consumer brand equity has eroded vs. Apple and Lenovo</li>
+        <li>Service quality crises (mid-2000s) damaged the trust narrative</li>
+        <li>B2C segment's emotional resonance is limited — a functional brand</li>
+        <li>Retail foray in early 90s proved model doesn't flex well</li>
+        <li>Innovation leadership ceded to Apple in the post-PC era</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sources-section">
+    <div class="sources-label">Sources Referenced</div>
+    <div class="sources-list">
+      <span class="source-tag">Direct From Dell — Michael Dell (book)</span>
+      <span class="source-tag">MIT Case Study — Dell Direct</span>
+      <span class="source-tag">Encyclopedia.com — Dell Inc.</span>
+      <span class="source-tag">Selling Power — Direct Relationship Marketing</span>
+    </div>
+  </div>
+</div>
+
+<!-- ZAPPOS -->
+<div class="brand-panel" id="zappos" style="--current-accent:#e07070">
+  <div class="panel-header">
+    <div>
+      <div class="brand-name">Zappos</div>
+      <div class="brand-sub">USA · Online Retail · Tony Hsieh Era 1999–2020</div>
+    </div>
+    <div class="brand-tag" style="color:#e07070; border-color:#e07070">Happiness as a Business Model</div>
+  </div>
+
+  <div class="core-thesis" style="border-left-color:#e07070">
+    <div class="core-thesis-label">Core Thesis / Brand Idea</div>
+    <p>"Zappos is a customer service company that just happens to sell shoes. Your culture is your brand. If you get the culture right, everything else — great service, great brand, passionate employees — will happen naturally."</p>
+  </div>
+
+  <div class="grid-6">
+    <div class="cell">
+      <div class="cell-q">What do they say & how?</div>
+      <p>The brand spoke almost entirely through <strong>stories of extraordinary service moments</strong> — flowers sent to a bereaved customer, an 8-hour phone call, competitors recommended when Zappos was out of stock. These weren't ads — they were word-of-mouth engines. The 1-800 number was displayed on every page ("as unsexy as the telephone is, it's our best branding device"). WOM replaced marketing spend. 75% of orders came from returning customers.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Why do they exist? Driving philosophy?</div>
+      <p>Tony Hsieh's personal epiphany after selling LinkExchange: chasing money made him miserable. He pivoted to chasing happiness. Four pillars: <strong>Perceived Control, Perceived Progress, Connectedness, Vision/Meaning.</strong> The philosophy: happy employees → happy customers → happy vendors → profits. Pay new hires $2,000 to quit — they don't want people just there for a paycheck. Culture is the product; shoes are the vehicle.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Who do they speak to? Why?</div>
+      <p>Primarily US online shoppers who had been burned by impersonal e-commerce. The target was anyone who feared the friction of online retail — returns, sizing uncertainty, unknown service quality. Zappos' free returns and 365-day return policy <strong>eliminated every objection to online purchase.</strong> Also: people who valued human connection in business. Lonely people reportedly called just to chat.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">When does a consumer buy?</div>
+      <p>When they've been disappointed by the default. Zappos grew through <strong>service shock</strong> — every first interaction was so disproportionately good (surprise overnight shipping upgrades, unexpected handwritten notes) that it triggered repeat purchase and evangelism. The emotional trigger is delight, not need. Consumers didn't just buy shoes — they wanted to experience the Zappos service again.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">What aspiration do they solve?</div>
+      <p>The aspiration of <strong>being treated like a human being in a transaction.</strong> E-commerce in 1999–2009 was impersonal, suspicious, and friction-heavy. Zappos said: what if buying online felt like being helped by a friend? The deeper aspiration: a world where doing business is also about human happiness, not just efficiency. "Delivering Happiness" is simultaneously the company tagline and a social philosophy.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Category-of-One Insight</div>
+      <p>Zappos proved that <strong>customer service could be the entire marketing budget.</strong> No commissions. No call time limits. No scripts beyond empathy. Offering to direct customers to competitors if out of stock. $4,000 quit bonus to filter for culture-fit. These are not service policies — they're brand acts. Acquired by Amazon for $1.2 billion in 2009. The model has been cited as the most successful culture-as-brand case study in retail history.</p>
+    </div>
+  </div>
+
+  <div class="section-divider">Strengths &amp; Weaknesses</div>
+  <div class="sw-wrap">
+    <div class="s-block">
+      <div class="s-label">Strengths</div>
+      <ul>
+        <li>Culture as competitive moat — extremely hard to copy at scale</li>
+        <li>WOM-driven growth meant low CAC vs. competitors</li>
+        <li>75% repeat customers validates the model numerically</li>
+        <li>Tony Hsieh was a powerful thought-leadership asset</li>
+        <li>Free returns reduced purchase friction to near-zero</li>
+      </ul>
+    </div>
+    <div class="w-block">
+      <div class="w-label">Weaknesses</div>
+      <ul>
+        <li>Holacracy experiment created internal chaos and attrition</li>
+        <li>Post-acquisition culture diluted under Amazon ownership</li>
+        <li>Happiness philosophy is hard to systematise at global scale</li>
+        <li>CEO dependency risk (Hsieh was the brand personified)</li>
+        <li>No inventory control initially caused fulfilment failures</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sources-section">
+    <div class="sources-label">Sources Referenced</div>
+    <div class="sources-list">
+      <span class="source-tag">Delivering Happiness — Tony Hsieh (book)</span>
+      <span class="source-tag">Stanford GSB Interview</span>
+      <span class="source-tag">CRM.org Case Study</span>
+      <span class="source-tag">Caffeine Partnership Interview 2010</span>
+      <span class="source-tag">Digitopia Culture Analysis</span>
+    </div>
+  </div>
+</div>
+
+<!-- ONSITEGO -->
+<div class="brand-panel" id="onsitego" style="--current-accent:#8ec86e">
+  <div class="panel-header">
+    <div>
+      <div class="brand-name">Onsitego</div>
+      <div class="brand-sub">India · Device Protection &amp; Extended Warranty · B2C/B2B</div>
+    </div>
+    <div class="brand-tag" style="color:#8ec86e; border-color:#8ec86e">Peace of Mind, No Excuses</div>
+  </div>
+
+  <div class="core-thesis" style="border-left-color:#8ec86e">
+    <div class="core-thesis-label">Core Thesis / Brand Idea</div>
+    <p>"Your new devices are only as good as the warranty attached to them. We see the customer living at a frenetic pace, demanding not good but great, prompt service. Our mission: to consistently deliver 'Wow' experiences."</p>
+  </div>
+
+  <div class="grid-6">
+    <div class="cell">
+      <div class="cell-q">What do they say & how?</div>
+      <p>Communication is built around <strong>removing consumer anxiety at the point of device failure.</strong> Key messages: "No Excuses Ever" (spare parts unavailable? Not our problem.), "No Questions Asked," "Hassle-Free." Language is emphatically reassuring, not aspirational. The website is functional and structured around objection-removal. Messaging appears at retail POS (Croma, Vijay Sales, Amazon) — point-of-purchase triggers fear of the unknown future.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Why do they exist? Driving philosophy?</div>
+      <p>CEO Kunal Mahipal's insight: India's after-sales service landscape was — and largely remains — a consumer nightmare. Brand warranty experiences involve service centre queues, part unavailability, and opaque timelines. Onsitego's philosophy: <strong>"Be the most customer-obsessed company in the world."</strong> The "No Excuse" policy codified the brand promise operationally — no excuse is acceptable for service delay. Differentiator: pick-up and drop replaces the consumer's service centre ordeal.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Who do they speak to? Why?</div>
+      <p>Middle-to-upper-middle class Indian urban consumers who've purchased ₹15,000+ electronics. People with relatively new, expensive devices (smartphones, laptops, TVs, ACs) who cannot afford device failure without financial pain. B2B: OEMs and retailers who need white-label warranty management. The retail channel (10,000+ stores) means Onsitego reaches consumers at the <strong>highest anxiety moment — the checkout.</strong></p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">When does a consumer buy?</div>
+      <p>Point-of-purchase, alongside a new device. The fear trigger is activated by imagining future device failure. Onsitego's challenge: <strong>selling an invisible product</strong> (protection against a future that may not happen). Secondary trigger: within 6 months of purchase, when the consumer realises they forgot to buy a plan. The "no excuse" language tries to convert passive concern into active purchase intent.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">What aspiration do they solve?</div>
+      <p>The aspiration of <strong>financial and emotional security around device ownership.</strong> Urban Indians invest significantly in consumer electronics — a broken ₹80,000 laptop represents real financial disruption. Onsitego sells the feeling that "someone responsible has your back." Deeper: the aspiration of never having to deal with a brand service centre again. The promise is convenience, not just coverage.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Category-of-One Insight</div>
+      <p>Onsitego's moat is <strong>brand-agnostic coverage + operational convenience.</strong> Unlike Samsung or Apple service (brand-specific, service-centre-dependent), Onsitego covers 300+ brands, offers free pick-drop, and repairs at brand-authorised centres. This "single window for all electronics" is genuinely category-creating. Target: ₹1,100 crore revenue in FY25, from ₹239 crore in FY24 — signalling that the market is reaching inflection point.</p>
+    </div>
+  </div>
+
+  <div class="section-divider">Strengths &amp; Weaknesses</div>
+  <div class="sw-wrap">
+    <div class="s-block">
+      <div class="s-label">Strengths</div>
+      <ul>
+        <li>First-mover scale in India's organised extended warranty market</li>
+        <li>Retail channel integration (10,000+ stores) = massive distribution</li>
+        <li>Brand-agnostic = no loyalty conflict with any OEM</li>
+        <li>Pick-up and drop is genuine convenience innovation vs. service centres</li>
+        <li>B2B pivot (OEM white-label) diversifies revenue</li>
+      </ul>
+    </div>
+    <div class="w-block">
+      <div class="w-label">Weaknesses</div>
+      <ul>
+        <li>Customer reviews on Amazon/app stores reveal execution gaps</li>
+        <li>Service quality is dependent on 3rd-party regional partners</li>
+        <li>Brand equity is low — consumers trust device brands, not Onsitego</li>
+        <li>"No Excuse" policy impressive on paper; consumer forum complaints tell a different story</li>
+        <li>Low brand salience in consumer mindspace vs. manufacturer warranties</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sources-section">
+    <div class="sources-label">Sources Referenced</div>
+    <div class="sources-list">
+      <span class="source-tag">Onsitego blog &amp; website</span>
+      <span class="source-tag">StartupTalky</span>
+      <span class="source-tag">IndianTelevision.com brand rebrand piece</span>
+      <span class="source-tag">CanvasBusinessModel.com</span>
+      <span class="source-tag">Amazon India reviews</span>
+      <span class="source-tag">HiFiVision forums</span>
+    </div>
+  </div>
+</div>
+
+<!-- AIRBNB -->
+<div class="brand-panel" id="airbnb" style="--current-accent:#c8906e">
+  <div class="panel-header">
+    <div>
+      <div class="brand-name">Airbnb</div>
+      <div class="brand-sub">Global · Travel &amp; Accommodation Platform · Founded 2008</div>
+    </div>
+    <div class="brand-tag" style="color:#c8906e; border-color:#c8906e">Belong Anywhere</div>
+  </div>
+
+  <div class="core-thesis" style="border-left-color:#c8906e">
+    <div class="core-thesis-label">Core Thesis / Brand Idea</div>
+    <p>"For so long, people thought Airbnb was about renting houses. But really, we're about home. A house is just a space — a home is where you belong. And for the very first time, you can belong anywhere."</p>
+  </div>
+
+  <div class="grid-6">
+    <div class="cell">
+      <div class="cell-q">What do they say & how?</div>
+      <p>Two words did everything: <strong>"Belong Anywhere."</strong> The brand story is told almost exclusively through real host and guest narratives — documentary style videos, social UGC, Airbnb Magazine. The Bélo (logo) was designed to be easily redrawn by anyone — it embeds the community into the brand identity itself. 80,000+ people personalised the logo in weeks of launch. Communication is emotional storytelling — not product features.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Why do they exist? Driving philosophy?</div>
+      <p>Founders Brian Chesky and Joe Gebbia needed rent money in 2008 and rented air mattresses to strangers. The philosophy came later: after interviewing 480 hosts and guests, one word emerged repeatedly — <strong>belonging.</strong> The rebrand in 2014 redefined Airbnb from a travel aggregator to a community platform. "Technology for the purpose of bringing people together" — Chesky wrote a 2014 essay about how mass production destroyed the village-level trust that humans once had with strangers.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Who do they speak to? Why?</div>
+      <p>Anti-tourists. People who want to be insiders, not visitors. The insight from 480 interviews: <strong>"The last thing our customers want is to be tourists."</strong> Airbnb speaks to travellers who find hotels impersonal and want to engage with local culture. Also speaks to hosts seeking supplementary income and a sense of contribution to a global community. Age: primarily millennials and Gen X in the early years; now broader.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">When does a consumer buy?</div>
+      <p>At the intersection of <strong>wanderlust and distrust of hotel homogeneity.</strong> The consumer moment is: "I want to experience this city like a local, not like a tourist." Often triggered by a desire for more space/kitchen/neighborhood immersion than a hotel offers. During COVID, Airbnb pivoted to "Go Near" — local travel within 300 miles — showing the brand can flex the category.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">What aspiration do they solve?</div>
+      <p>The aspiration of <strong>being an insider anywhere in the world.</strong> The yearning to feel at home even in alien environments. Not just accommodation — transformative travel. The deeper aspiration: to believe that human beings, regardless of nationality, culture, or language, will welcome you. Airbnb sells radical trust as a product. Their pro-bono "Open Homes" (free accommodation for disaster victims) is the brand aspiration made literal.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Category-of-One Insight</div>
+      <p>Airbnb created a new category by <strong>reframing its entire product.</strong> It was a travel company that said "we're not about travel, we're about home." It was a real estate platform that said "we're not about property, we're about belonging." Aggressive brand investment (hiring Apple's Hiroki Asai for in-house creative) paid off: Airbnb cut $800M in marketing during COVID and bounced back faster than Marriott, IHG, and Hilton. Brand-led vs. performance-led was proven out at scale.</p>
+    </div>
+  </div>
+
+  <div class="section-divider">Strengths &amp; Weaknesses</div>
+  <div class="sw-wrap">
+    <div class="s-block">
+      <div class="s-label">Strengths</div>
+      <ul>
+        <li>"Belong Anywhere" is one of the most powerful brand ideas of the 21st century</li>
+        <li>Community storytelling creates endless authentic content</li>
+        <li>Brand investment proven to outperform performance marketing</li>
+        <li>Resilient enough to survive COVID and regulatory battles</li>
+        <li>Experiences extension showed genuine brand elasticity</li>
+      </ul>
+    </div>
+    <div class="w-block">
+      <div class="w-label">Weaknesses</div>
+      <ul>
+        <li>Safety incidents undermined trust in the core "trust strangers" proposition</li>
+        <li>Pricing transparency issues have damaged the value perception</li>
+        <li>Regulatory crackdowns (NYC, Barcelona) threaten supply base</li>
+        <li>Host quality inconsistency is structurally impossible to fully control</li>
+        <li>Cleaning fee controversies created significant negative brand conversation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sources-section">
+    <div class="sources-label">Sources Referenced</div>
+    <div class="sources-list">
+      <span class="source-tag">Fortune Longform — How Airbnb Found a Mission</span>
+      <span class="source-tag">The Branding Journal</span>
+      <span class="source-tag">Douglas Atkin — Medium (Belong Anywhere origin)</span>
+      <span class="source-tag">The Case For Brand — Substack</span>
+      <span class="source-tag">DesignStudio brand case study</span>
+    </div>
+  </div>
+</div>
+
+<!-- GEEK SQUAD -->
+<div class="brand-panel" id="geeksquad" style="--current-accent:#b06ec8">
+  <div class="panel-header">
+    <div>
+      <div class="brand-name">Best Buy<br>Geek Squad</div>
+      <div class="brand-sub">USA · In-Store &amp; In-Home Tech Support · Est. 1994/2002</div>
+    </div>
+    <div class="brand-tag" style="color:#b06ec8; border-color:#b06ec8">Relatable Mythology</div>
+  </div>
+
+  <div class="core-thesis" style="border-left-color:#b06ec8">
+    <div class="core-thesis-label">Core Thesis / Brand Idea</div>
+    <p>"Geeks are like the car mechanics of the 1960s — everyone works on computers now. We put them to work. The brand is fun and irreverent, but the mission is serious: no one should feel abandoned by their technology."</p>
+  </div>
+
+  <div class="grid-6">
+    <div class="cell">
+      <div class="cell-q">What do they say & how?</div>
+      <p>Identity is built through <strong>theatrical mythology, not traditional advertising.</strong> Agents have intelligence agency titles (Special Agents, Double Agents, Covert Agents). Badges. The iconic black-and-white VW Beetle "Geekmobiles." White shirts, black tie — a uniform that signals authority and approachability simultaneously. Later campaign: <strong>"We Make It Work"</strong> signalled expansion beyond computers. The brand is costume + character before it's a message.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Why do they exist? Driving philosophy?</div>
+      <p>Founder Robert Stephens incorporated with $200, a mountain bike, and a cell phone in 1994. The core insight: technology was becoming as essential as cars, but most people couldn't maintain it independently. Best Buy acquired Geek Squad in 2002 because it needed "a story that people can believe in passionately" — a concept Best Buy called <strong>"relatable mythology."</strong> Geek Squad gave Best Buy's service wing an identity that the blue-shirt brand couldn't.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Who do they speak to? Why?</div>
+      <p>Non-technical consumers who feel overwhelmed by technology setup, breakdown, and security. Primarily US households (now also small businesses). Average Geek Squad agent is 27 — young enough to be credible on tech, but trained to be accessible to all ages. The mythology (agent titles, badges, uniforms) <strong>makes the help feel special</strong> — not a call centre, not a repair shop, but a "squad" dispatched to solve your problem.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">When does a consumer buy?</div>
+      <p>At multiple moments: <strong>point-of-device-purchase</strong> (protection plan upsell at checkout), at moment of technology crisis (device broken, virus, setup confusion), and via subscription (Geek Squad Home for ongoing support). The brand has successfully moved consumers from transactional support to recurring membership — 24/7 access model mirrors Netflix/Spotify logic applied to tech support.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">What aspiration do they solve?</div>
+      <p>The aspiration of <strong>never feeling alone with your technology.</strong> Specifically American: the household has 10+ connected devices, and the fear of technology failure is constant. Deeper: to feel competent and in control of one's digital life without having to become technical. The aspiration is "always-on expert backup" — not just repair, but confidence. The expansion into health tech (Geisinger Health partnership) shows the aspiration is actually care, not just tech.</p>
+    </div>
+    <div class="cell">
+      <div class="cell-q">Category-of-One Insight</div>
+      <p>Geek Squad invented the category of <strong>"branded tech mythology as a service business."</strong> The name, the uniform, the vehicle, the badge, the agent titles — these created psychological differentiation in a commodity space. Best Buy SVP Sean Skelley called it "relatable mythology" — a concept where the service story is as important as the service itself. 30 years later the brand is expanding into healthcare, showing that "trusted expert at home" is an endlessly elastic concept.</p>
+    </div>
+  </div>
+
+  <div class="section-divider">Strengths &amp; Weaknesses</div>
+  <div class="sw-wrap">
+    <div class="s-block">
+      <div class="s-label">Strengths</div>
+      <ul>
+        <li>Brand mythology is genuinely differentiated vs. plain-vanilla IT support</li>
+        <li>Physical presence (1,100+ Best Buy stores) creates massive reach</li>
+        <li>Subscription model creates recurring revenue and habitual engagement</li>
+        <li>97/100 on-site agent satisfaction score from home customers</li>
+        <li>Healthcare expansion shows brand elasticity in high-value categories</li>
+      </ul>
+    </div>
+    <div class="w-block">
+      <div class="w-label">Weaknesses</div>
+      <ul>
+        <li>Consistent negative reviews on AI-driven phone support (2024–2025)</li>
+        <li>Apple products excluded from Geek Squad plans — huge gap</li>
+        <li>Mythology has faded as VW Beetles were replaced with Toyota Priuses</li>
+        <li>Quality varies significantly by local agent and geography</li>
+        <li>Certification not required for in-store technicians — credibility risk</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sources-section">
+    <div class="sources-label">Sources Referenced</div>
+    <div class="sources-list">
+      <span class="source-tag">Geek Squad History — BestBuy.com</span>
+      <span class="source-tag">W.P. Carey — "Corporate Mythology" piece</span>
+      <span class="source-tag">Wikipedia — Geek Squad</span>
+      <span class="source-tag">Best Buy Corporate — 30th Anniversary</span>
+      <span class="source-tag">ConsumerAffairs reviews</span>
+    </div>
+  </div>
+</div>
+
+<!-- SOURCES APPENDIX -->
+<div id="sources-appendix" style="display:none; padding:48px; max-width:1200px; border-top:1px solid var(--border); margin-top:0;">
+
+  <div style="margin-bottom:40px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent1);margin-bottom:14px;">Appendix</div>
+    <div style="font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);font-weight:700;color:var(--text);margin-bottom:8px;">Sources &amp; Methodology</div>
+    <p style="font-size:13.5px;color:#888;max-width:680px;line-height:1.7;">All analysis is derived from primary founder interviews, published news investigations, brand documentation, academic case studies, app store reviews, and online community discourse. No paid reports used. Sources are listed by brand below.</p>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent1);padding:20px 28px;margin-bottom:36px;border-radius:2px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Methodology Note</div>
+    <p style="font-size:13.5px;color:#bbb;line-height:1.7;">The analytical framework mirrors the brief: <strong style="color:var(--text)">What do they say / how · Why they exist / philosophy · Strengths & weaknesses · Who they speak to & why · Purchase trigger · Consumer aspiration solved.</strong> Sources were cross-referenced across at least 3 touchpoints per brand. Consumer sentiment sourced from app stores (Google Play, Apple App Store), Amazon India reviews, Quora, Reddit, and forum discussions where available.</p>
+  </div>
+
+  <!-- Source blocks per brand -->
+  <style>
+    a.src-link { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    a.src-link:hover { color: #fff !important; }
+  </style>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2px;background:var(--border);border:1px solid var(--border);">
+
+    <!-- Snabbit -->
+    <div style="background:var(--surface);padding:28px;">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#c8a96e;margin-bottom:4px;">Snabbit</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">India · On-Demand Home Services</div>
+      <ul style="list-style:none;padding:0;font-size:12.5px;color:#aaa;line-height:1.9;">
+        <li><span style="color:#c8a96e;font-family:'IBM Plex Mono',monospace;">01 ·</span> <strong style="color:#ccc;"><a href="https://techcrunch.com/2025/05/28/lightspeed-backs-indian-home-services-startup-snabbit-as-the-next-big-consumer-trend/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">TechCrunch</a></strong> — "Lightspeed backs Indian home services startup Snabbit" (May 2025)</li>
+        <li><span style="color:#c8a96e;font-family:'IBM Plex Mono',monospace;">02 ·</span> <strong style="color:#ccc;"><a href="https://techcrunch.com/2025/10/29/indias-snabbit-valuation-doubled-to-180m-in-5-months-on-its-quick-house-help-bet/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">TechCrunch</a></strong> — "India's Snabbit valuation doubled to $180M" (Oct 2025)</li>
+        <li><span style="color:#c8a96e;font-family:'IBM Plex Mono',monospace;">03 ·</span> <strong style="color:#ccc;"><a href="https://www.business-standard.com/technology/tech-news/snabbit-founder-seeks-fresh-funding-in-india-s-60-bn-housework-market-126031100104_1.html" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Business Standard</a></strong> — "Snabbit founder seeks fresh funding in India's $60 bn housework market" (Mar 2026)</li>
+        <li><span style="color:#c8a96e;font-family:'IBM Plex Mono',monospace;">04 ·</span> <strong style="color:#ccc;"><a href="https://inc42.com/startups/can-snabbit-replicate-zeptos-playbook-to-organise-daily-domestic-helpers/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Inc42</a></strong> — "Can Snabbit Replicate Zepto's Playbook?" (Sep 2025)</li>
+        <li><span style="color:#c8a96e;font-family:'IBM Plex Mono',monospace;">05 ·</span> <strong style="color:#ccc;"><a href="https://yourstory.com/2025/09/mumbai-startup-on-demand-home-services-snabbit" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">YourStory</a></strong> — "How Snabbit is digitising India's domestic help industry" (Sep 2025)</li>
+        <li><span style="color:#c8a96e;font-family:'IBM Plex Mono',monospace;">06 ·</span> <strong style="color:#ccc;"><a href="https://wealthspark.co.in/exclusive-how-aayush-agarwal-is-disrupting-domestic-help-industry-with-snabbits-bold-new-model/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">WealthSpark</a></strong> — Exclusive founder interview, Aayush Agarwal (May 2025)</li>
+        <li><span style="color:#c8a96e;font-family:'IBM Plex Mono',monospace;">07 ·</span> <strong style="color:#ccc;"><a href="https://startupvoice.in/startup-story/building-speed-into-everyday-life-how-aayush-agarwal-is-redefining-hyperlocal-convenience-with-snabbit/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">StartupVoice</a></strong> — "Building Speed Into Everyday Life: Aayush Agarwal" (Mar 2026)</li>
+        <li><span style="color:#c8a96e;font-family:'IBM Plex Mono',monospace;">08 ·</span> <strong style="color:#ccc;"><a href="https://www.storyboard18.com/brand-makers/snabbit-eyes-60-70-million-funding-as-quick-home-services-race-intensifies-92338.htm" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Storyboard18</a></strong> — "Snabbit eyes $60–70M funding" (Mar 2026)</li>
+        <li><span style="color:#c8a96e;font-family:'IBM Plex Mono',monospace;">09 ·</span> <strong style="color:#ccc;"><a href="https://tracxn.com/d/companies/snabbit/__nUmtxwTL2BQ1vTsMIDdHMG0k0WLym2z-HxY1dx8qXUI" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Tracxn</a></strong> — Snabbit company profile &amp; funding data</li>
+      </ul>
+    </div>
+
+    <!-- Apple Genius Bar -->
+    <div style="background:var(--surface);padding:28px;">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#d8d8d8;margin-bottom:4px;">Apple Genius Bar</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">Global · In-Store Tech Support</div>
+      <ul style="list-style:none;padding:0;font-size:12.5px;color:#aaa;line-height:1.9;">
+        <li><span style="color:#d8d8d8;font-family:'IBM Plex Mono',monospace;">01 ·</span> <strong style="color:#ccc;"><a href="https://www.zendesk.com/blog/companies-branding-their-support-teams/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Zendesk Blog</a></strong> — "From geniuses to ninjas: why companies are branding their support teams"</li>
+        <li><span style="color:#d8d8d8;font-family:'IBM Plex Mono',monospace;">02 ·</span> <strong style="color:#ccc;"><a href="https://www.shopify.com/blog/119535811-the-apple-store-guide-to-insanely-great-customer-service" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Shopify Retail Blog</a></strong> — "The Apple Store Guide to Insanely Great Customer Service"</li>
+        <li><span style="color:#d8d8d8;font-family:'IBM Plex Mono',monospace;">03 ·</span> <strong style="color:#ccc;"><a href="https://skeuomorphic.design/p/unboxing-the-genesis-of-the-genius" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Skeuomorphic.design</a></strong> — "Unboxing the Genesis of the Genius Bar: EI Hiring Philosophy" (Dec 2023)</li>
+        <li><span style="color:#d8d8d8;font-family:'IBM Plex Mono',monospace;">04 ·</span> <strong style="color:#ccc;"><a href="https://beyondphilosophy.com/secret-great-customer-experience-apple-case-study/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Beyond Philosophy</a></strong> — "The Secret of a Great Customer Experience: Apple Case Study"</li>
+        <li><span style="color:#d8d8d8;font-family:'IBM Plex Mono',monospace;">05 ·</span> <strong style="color:#ccc;"><a href="https://www.renascence.io/journal/how-apple-enhances-customer-experience-cx-through-a-seamless-customer-journey" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Renascence.io</a></strong> — "How Apple Enhances CX Through a Seamless Customer Journey"</li>
+        <li><span style="color:#d8d8d8;font-family:'IBM Plex Mono',monospace;">06 ·</span> <strong style="color:#ccc;"><a href="https://bgr.com/2015/05/26/apple-customer-service-genius-bar/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">BGR</a></strong> — "Apple's Secret Weapon: Incredible Customer Service" (May 2015)</li>
+        <li><span style="color:#d8d8d8;font-family:'IBM Plex Mono',monospace;">07 ·</span> <strong style="color:#ccc;"><a href="https://www.quora.com/Why-is-it-called-the-Genius-Bar-in-Apple-stores" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Quora</a></strong> — "Why is it called the Genius Bar?" — former Apple Retail employee responses</li>
+        <li><span style="color:#d8d8d8;font-family:'IBM Plex Mono',monospace;">08 ·</span> <strong style="color:#ccc;"><a href="https://www.scribd.com/document/262752243/Secrets-From-Apples-Genius-Bar-Full-Loyalty-No-Negativity" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Scribd</a></strong> — Apple Genius Training Student Workbook (leaked, 2012)</li>
+      </ul>
+    </div>
+
+    <!-- Dell -->
+    <div style="background:var(--surface);padding:28px;">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#6eb5c8;margin-bottom:4px;">Dell</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">Global · Direct Model / B2B IT</div>
+      <ul style="list-style:none;padding:0;font-size:12.5px;color:#aaa;line-height:1.9;">
+        <li><span style="color:#6eb5c8;font-family:'IBM Plex Mono',monospace;">01 ·</span> <strong style="color:#ccc;"><a href="https://www.amazon.com/Direct-Dell-Strategies-Revolutionized-Industry/dp/0887309143" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Direct From Dell</a></strong> — Michael Dell &amp; Catherine Fredman (book, Harper Business, 1999)</li>
+        <li><span style="color:#6eb5c8;font-family:'IBM Plex Mono',monospace;">02 ·</span> <strong style="color:#ccc;"><a href="https://web.mit.edu/course/15/15.823/attach/Dell%20CASE.pdf" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">MIT Sloan Case Study</a></strong> — "Dell Direct" — operational model deep dive</li>
+        <li><span style="color:#6eb5c8;font-family:'IBM Plex Mono',monospace;">03 ·</span> <strong style="color:#ccc;"><a href="https://www.encyclopedia.com/marketing/encyclopedias-almanacs-transcripts-and-maps/dell-inc" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Encyclopedia.com</a></strong> — "Dell Inc." — advertising history, campaign analysis</li>
+        <li><span style="color:#6eb5c8;font-family:'IBM Plex Mono',monospace;">04 ·</span> <strong style="color:#ccc;"><a href="https://www.sellingpower.com/2010/02/02/3847/how-dell-sells-part-two-direct-relationship-marketing" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Selling Power Magazine</a></strong> — "How Dell Sells (Part Two): Direct Relationship Marketing"</li>
+        <li><span style="color:#6eb5c8;font-family:'IBM Plex Mono',monospace;">05 ·</span> <strong style="color:#ccc;"><a href="https://inspirepreneurmagazine.com/dell-business-case-study-innovation-and-customer-centricity/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Inspirepreneur Magazine</a></strong> — "Dell Business Case Study: Innovation and Customer-Centricity" (Nov 2024)</li>
+        <li><span style="color:#6eb5c8;font-family:'IBM Plex Mono',monospace;">06 ·</span> <strong style="color:#ccc;"><a href="https://www.researchgate.net/publication/386134776_An_Analysis_Case_Study_on_Dell's_Direct-to-Consumer_Model_Revolutionizing_Customization_and_Efficiency_in_the_PC_Industry" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">ResearchGate</a></strong> — "Dell's Direct-to-Consumer Model: Revolutionizing Customization" (Nov 2024)</li>
+        <li><span style="color:#6eb5c8;font-family:'IBM Plex Mono',monospace;">07 ·</span> <strong style="color:#ccc;"><a href="https://cioinfluence.com/it-skills/success-of-dell-technologies-the-leadership-journey-of-michael-dell/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">CIO Influence</a></strong> — "The Leadership Journey of Michael Dell"</li>
+        <li><span style="color:#6eb5c8;font-family:'IBM Plex Mono',monospace;">08 ·</span> <strong style="color:#ccc;"><a href="https://www.gaebler.com/Dell-Direct-Model-to-Success.htm" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Gaebler.com</a></strong> — "Dell's Direct Model to Success"</li>
+      </ul>
+    </div>
+
+    <!-- Zappos -->
+    <div style="background:var(--surface);padding:28px;">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#e07070;margin-bottom:4px;">Zappos</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">USA · Online Retail / Culture Brand</div>
+      <ul style="list-style:none;padding:0;font-size:12.5px;color:#aaa;line-height:1.9;">
+        <li><span style="color:#e07070;font-family:'IBM Plex Mono',monospace;">01 ·</span> <strong style="color:#ccc;"><a href="https://www.amazon.com/Delivering-Happiness-Profits-Passion-Purpose/dp/0446576220" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Delivering Happiness</a></strong> — Tony Hsieh (book, Business Plus, 2010) — primary source</li>
+        <li><span style="color:#e07070;font-family:'IBM Plex Mono',monospace;">02 ·</span> <strong style="color:#ccc;"><a href="https://www.gsb.stanford.edu/insights/tony-hsieh-happiness-leads-profits" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Stanford GSB</a></strong> — "Tony Hsieh: Happiness Leads to Profits" — MBA audience speech transcript (Oct 2010)</li>
+        <li><span style="color:#e07070;font-family:'IBM Plex Mono',monospace;">03 ·</span> <strong style="color:#ccc;"><a href="https://crm.org/articles/tony-hsieh-and-zappos-four-steps-for-delivering-happiness" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">CRM.org</a></strong> — "Tony Hsieh and Zappos: Four Steps for Delivering Happiness"</li>
+        <li><span style="color:#e07070;font-family:'IBM Plex Mono',monospace;">04 ·</span> <strong style="color:#ccc;"><a href="https://thisiscaffeine.com/customer-experience/were-just-about-delivering-happiness-tony-hsieh/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">The Caffeine Partnership</a></strong> — Direct interview with Tony Hsieh, 2010 (published posthumously 2023)</li>
+        <li><span style="color:#e07070;font-family:'IBM Plex Mono',monospace;">05 ·</span> <strong style="color:#ccc;"><a href="https://neilpatel.com/blog/zappos-art-of-culture/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Neil Patel Blog</a></strong> — "Tony Hsieh, Zappos, and the Art of Great Company Culture"</li>
+        <li><span style="color:#e07070;font-family:'IBM Plex Mono',monospace;">06 ·</span> <strong style="color:#ccc;"><a href="https://digitopia.co/blog/zappos-culture/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Digitopia</a></strong> — "Zappos' Culture of Delivering Happiness: Putting Employees First"</li>
+        <li><span style="color:#e07070;font-family:'IBM Plex Mono',monospace;">07 ·</span> <strong style="color:#ccc;"><a href="https://harbert.auburn.edu/binaries/documents/center-for-ethical-organizational-cultures/cases/zappos.pdf" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Auburn University — Harbert College</a></strong> — Zappos Ethics Case Study (O.C. Ferrell, 2022)</li>
+        <li><span style="color:#e07070;font-family:'IBM Plex Mono',monospace;">08 ·</span> <strong style="color:#ccc;"><a href="https://www.storytelling.ceo/case-study-tony-hsieh-and-zappos-a-culture-of-delivering-happiness/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Storytelling.CEO</a></strong> — "A Culture of Delivering Happiness" case study</li>
+      </ul>
+    </div>
+
+    <!-- Onsitego -->
+    <div style="background:var(--surface);padding:28px;">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#8ec86e;margin-bottom:4px;">Onsitego</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">India · Device Protection / Extended Warranty</div>
+      <ul style="list-style:none;padding:0;font-size:12.5px;color:#aaa;line-height:1.9;">
+        <li><span style="color:#8ec86e;font-family:'IBM Plex Mono',monospace;">01 ·</span> <strong style="color:#ccc;"><a href="https://onsitego.com/blog/5-reasons-need-onsitego-extended-warranty-plan/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Onsitego Blog</a></strong> — "5 Reasons to Buy Extended Warranty" — brand positioning copy</li>
+        <li><span style="color:#8ec86e;font-family:'IBM Plex Mono',monospace;">02 ·</span> <strong style="color:#ccc;"><a href="https://startuptalky.com/onsitego-success-story/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">StartupTalky</a></strong> — "Onsitego Company Profile: Extended Warranty on Electronic Goods"</li>
+        <li><span style="color:#8ec86e;font-family:'IBM Plex Mono',monospace;">03 ·</span> <strong style="color:#ccc;"><a href="https://www.indiantelevision.com/mam/marketing/mam/onsitego-revamps-its-visual-and-corporate-brand-identity-191016" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Indian Television</a></strong> — "Onsitego revamps its brand identity" (Oct 2023) — CEO Kunal Mahipal quoted</li>
+        <li><span style="color:#8ec86e;font-family:'IBM Plex Mono',monospace;">04 ·</span> <strong style="color:#ccc;"><a href="https://canvasbusinessmodel.com/blogs/how-it-works/onsitego-how-it-works" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">CanvasBusinessModel.com</a></strong> — "How Does Onsitego Company Work?"</li>
+        <li><span style="color:#8ec86e;font-family:'IBM Plex Mono',monospace;">05 ·</span> <strong style="color:#ccc;"><a href="https://www.amazon.in/OnsiteGo-Extended-Warranty-Small-Appliances/dp/B00VK1PQ5C" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Amazon India</a></strong> — Onsitego product page reviews (consumer sentiment, claim experience)</li>
+        <li><span style="color:#8ec86e;font-family:'IBM Plex Mono',monospace;">06 ·</span> <strong style="color:#ccc;"><a href="https://www.hifivision.com/threads/onsitego-extended-warranty-led-tv-mobile-other-home-appliances-any-experience.64072/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">HiFiVision forums</a></strong> — community thread on OnsiteGo warranty experience</li>
+        <li><span style="color:#8ec86e;font-family:'IBM Plex Mono',monospace;">07 ·</span> <strong style="color:#ccc;"><a href="https://www.quora.com/Is-onsitego-warranty-genuine" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Quora</a></strong> — "Is OnsiteGo warranty genuine?" — multi-response thread</li>
+        <li><span style="color:#8ec86e;font-family:'IBM Plex Mono',monospace;">08 ·</span> <strong style="color:#ccc;"><a href="https://play.google.com/store/apps/details?id=com.onsitego.consumer&hl=en" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Google Play Store</a></strong> — Onsitego app listing and reviews</li>
+      </ul>
+    </div>
+
+    <!-- Airbnb -->
+    <div style="background:var(--surface);padding:28px;">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#c8906e;margin-bottom:4px;">Airbnb</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">Global · Travel &amp; Community Platform</div>
+      <ul style="list-style:none;padding:0;font-size:12.5px;color:#aaa;line-height:1.9;">
+        <li><span style="color:#c8906e;font-family:'IBM Plex Mono',monospace;">01 ·</span> <strong style="color:#ccc;"><a href="https://fortune.com/longform/airbnb-travel-mission-brand/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Fortune Longform</a></strong> — "How Airbnb Found a Mission — and a Brand" (Jun 2021)</li>
+        <li><span style="color:#c8906e;font-family:'IBM Plex Mono',monospace;">02 ·</span> <strong style="color:#ccc;"><a href="https://medium.com/@douglas.atkin/how-airbnb-found-its-purpose-and-why-its-a-good-one-b5c987c0c216" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Douglas Atkin, Medium</a></strong> — "How Airbnb Found Its Purpose" — by the person who ran the Belong Anywhere process (Oct 2019)</li>
+        <li><span style="color:#c8906e;font-family:'IBM Plex Mono',monospace;">03 ·</span> <strong style="color:#ccc;"><a href="https://www.further.group/work/airbnb" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">DesignStudio / Further.group</a></strong> — Airbnb brand case study</li>
+        <li><span style="color:#c8906e;font-family:'IBM Plex Mono',monospace;">04 ·</span> <strong style="color:#ccc;"><a href="https://www.thebrandingjournal.com/2014/07/airbnbs-consistent-rebrand-focuses-sense-belonging-community/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">The Branding Journal</a></strong> — "Airbnb's Consistent Rebrand" (Jan 2021)</li>
+        <li><span style="color:#c8906e;font-family:'IBM Plex Mono',monospace;">05 ·</span> <strong style="color:#ccc;"><a href="https://thecaseforbrand.substack.com/p/how-airbnb-used-brand-to-build-a" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">The Case For Brand (Substack)</a></strong> — "How Airbnb Used Brand to Build a $96B Company"</li>
+        <li><span style="color:#c8906e;font-family:'IBM Plex Mono',monospace;">06 ·</span> <strong style="color:#ccc;"><a href="https://www.nxtbookmedia.com/blog/airbnb-brand-storytelling/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">NxtBook Media</a></strong> — "Airbnb Uses Community Storytelling to Build a Global Brand" (Oct 2021)</li>
+        <li><span style="color:#c8906e;font-family:'IBM Plex Mono',monospace;">07 ·</span> <strong style="color:#ccc;"><a href="https://thebrandhopper.com/2024/07/29/a-case-study-on-airbnb-belong-anywhere-campaign/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">TheBrandHopper</a></strong> — "A Case Study on Airbnb's Belong Anywhere Campaign" (Jul 2024)</li>
+        <li><span style="color:#c8906e;font-family:'IBM Plex Mono',monospace;">08 ·</span> <strong style="color:#ccc;"><a href="https://allgoodtales.com/brand-story-hero-airbnb/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">All Good Tales</a></strong> — Brand Story Hero: Airbnb — Bélo origin story</li>
+      </ul>
+    </div>
+
+    <!-- Geek Squad -->
+    <div style="background:var(--surface);padding:28px;">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#b06ec8;margin-bottom:4px;">Best Buy Geek Squad</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">USA · In-Store &amp; In-Home Tech Support</div>
+      <ul style="list-style:none;padding:0;font-size:12.5px;color:#aaa;line-height:1.9;">
+        <li><span style="color:#b06ec8;font-family:'IBM Plex Mono',monospace;">01 ·</span> <strong style="color:#ccc;"><a href="https://www.bestbuy.com/site/geek-squad/history-of-geek-squad/pcmcat1494529157815.c?id=pcmcat1494529157815" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Best Buy Corporate</a></strong> — "Geek Squad History" (official timeline)</li>
+        <li><span style="color:#b06ec8;font-family:'IBM Plex Mono',monospace;">02 ·</span> <strong style="color:#ccc;"><a href="https://corporate.bestbuy.com/2024/geek-squad-celebrates-30-years-of-incredible-tech-service/" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Best Buy Corporate News</a></strong> — "Geek Squad Celebrates 30 Years" (Jun 2024)</li>
+        <li><span style="color:#b06ec8;font-family:'IBM Plex Mono',monospace;">03 ·</span> <strong style="color:#ccc;"><a href="https://news.wpcarey.asu.edu/20090114-geek-squad-best-buys-corporate-mythology" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">W.P. Carey / ASU News</a></strong> — "Geek Squad: Best Buy's Corporate Mythology" — SVP Sean Skelley interview (Jan 2009)</li>
+        <li><span style="color:#b06ec8;font-family:'IBM Plex Mono',monospace;">04 ·</span> <strong style="color:#ccc;"><a href="https://en.wikipedia.org/wiki/Geek_Squad" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Wikipedia</a></strong> — Geek Squad — operational history, uniform evolution, agent structure</li>
+        <li><span style="color:#b06ec8;font-family:'IBM Plex Mono',monospace;">05 ·</span> <strong style="color:#ccc;"><a href="https://www.consumeraffairs.com/retail/best_buy_geek_squad.html" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">ConsumerAffairs</a></strong> — Geek Squad reviews (4.8M+ verified reviews, 2024–25 sentiment)</li>
+        <li><span style="color:#b06ec8;font-family:'IBM Plex Mono',monospace;">06 ·</span> <strong style="color:#ccc;"><a href="https://www.quora.com/What-are-the-pros-and-cons-of-Best-Buys-Geek-Squad-Home-membership" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Quora</a></strong> — "Pros and cons of Geek Squad Home?" — former employee perspective</li>
+        <li><span style="color:#b06ec8;font-family:'IBM Plex Mono',monospace;">07 ·</span> <strong style="color:#ccc;"><a href="https://www.bestbuy.com/site/computer-tablet-services/geek-squad-24-7-support-welcome/pcmcat748300520360.c?id=pcmcat748300520360" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Geek Squad 24/7 Support</a></strong> — bestbuy.com — official service &amp; membership terms</li>
+        <li><span style="color:#b06ec8;font-family:'IBM Plex Mono',monospace;">08 ·</span> <strong style="color:#ccc;"><a href="https://www.getmulberry.com/articles/best-buy-geek-squad-is-it-worth-it" target="_blank" rel="noopener noreferrer" style="color:#ccc;; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">Mulberry</a></strong> — "Best Buy Geek Squad: Is It Worth It?" — independent plan comparison</li>
+      </ul>
+    </div>
+
+  </div><!-- end grid -->
+
+  <div style="margin-top:40px;padding:24px 28px;background:var(--surface);border:1px solid var(--border);border-radius:2px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Research Date</div>
+    <p style="font-size:13px;color:#888;line-height:1.7;">All web research conducted April 2026. For fast-moving brands (Snabbit especially), data reflects the most recent publicly available figures at time of research. Snabbit valuation data current as of March 2026 ($450M target, Series D discussions).</p>
+  </div>
+
+</div><!-- end sources appendix -->
+
+<script>
+  const accents = {
+    snabbit: '#c8a96e',
+    apple: '#d8d8d8',
+    dell: '#6eb5c8',
+    zappos: '#e07070',
+    onsitego: '#8ec86e',
+    airbnb: '#c8906e',
+    geeksquad: '#b06ec8',
+    sources: '#888'
+  };
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.brand;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.brand-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('sources-appendix').style.display = 'none';
+      btn.classList.add('active');
+      btn.style.setProperty('--current-accent', accents[target]);
+      if (target === 'sources') {
+        document.getElementById('sources-appendix').style.display = 'block';
+      } else {
+        document.getElementById(target).classList.add('active');
+      }
+      window.scrollTo({ top: document.querySelector('.brand-nav').offsetTop - 10, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
